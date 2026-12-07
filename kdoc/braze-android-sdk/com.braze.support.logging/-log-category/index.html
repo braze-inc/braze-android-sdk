@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-45.0.1        </div>
+45.1.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
@@ -107,7 +107,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">braze-android-sdk</a><span class="delimiter">/</span><a href="../index.html">com.braze.support.logging</a><span class="delimiter">/</span><span class="current">LogCategory</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Log</span><wbr></wbr><span><span>Category</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/RestrictTo.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/RestrictTo.Scope.html#LIBRARY_GROUP">RestrictTo.Scope.LIBRARY_GROUP</a></span><wbr></wbr><span class="token punctuation">]</span></span><wbr></wbr><span class="token punctuation">)</span></div></div><span class="token keyword">enum </span><a href="index.html">LogCategory</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">LogCategory</a><span class="token operator">&gt; </span></div><p class="paragraph">Functional area of the SDK that a log line belongs to.</p><p class="paragraph">Pass <span data-unresolved-link="com.braze.support.logging/LogCategory//#kotlin.String/PointingToCallableParameters(0)/">tag</span> as the tag of <code class="lang-kotlin">BrazeLogger.brazelog(tag, …)</code> so logs can be filtered by feature (<code class="lang-kotlin">adb logcat -s Network</code>) instead of by an obfuscated class name. Names match the OSLog categories of the Swift SDK, except <a href="-s-t-o-r-a-g-e/index.html">STORAGE</a> and <a href="-e-v-e-n-t_-b-u-s/index.html">EVENT_BUS</a>, which exist only on Android.</p><p class="paragraph">Changing a <span data-unresolved-link="com.braze.support.logging/LogCategory//#kotlin.String/PointingToCallableParameters(0)/">tag</span> is a behavior change for integrators who filter on it.</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/RestrictTo.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/RestrictTo.Scope.html#LIBRARY_GROUP">RestrictTo.Scope.LIBRARY_GROUP</a></span><wbr></wbr><span class="token punctuation">]</span></span><wbr></wbr><span class="token punctuation">)</span></div></div><span class="token keyword">enum </span><a href="index.html">LogCategory</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">LogCategory</a><span class="token operator">&gt; </span></div><p class="paragraph">Functional area of the SDK that a log line belongs to.</p><p class="paragraph">Pass <span data-unresolved-link="com.braze.support.logging/LogCategory//#kotlin.String/PointingToCallableParameters(0)/">tag</span> as the tag of <code class="lang-kotlin">BrazeLogger.brazelog(tag, …)</code> so logs can be filtered by feature (<code class="lang-kotlin">adb logcat -s &quot;Network (API)&quot;</code>) instead of by an obfuscated class name. Names match the OSLog categories of the Swift SDK, except <a href="-s-t-o-r-a-g-e/index.html">STORAGE</a>, <a href="-e-v-e-n-t_-b-u-s/index.html">EVENT_BUS</a>, and <a href="-b-r-a-z-e_-u-n-i-t-y/index.html">BRAZE_UNITY</a>, which exist only on Android.</p><p class="paragraph">Changing a <span data-unresolved-link="com.braze.support.logging/LogCategory//#kotlin.String/PointingToCallableParameters(0)/">tag</span> is a behavior change for integrators who filter on it.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="ENTRY">Entries</button></div>
@@ -193,17 +193,32 @@
               </div>
             </div>
           </div>
-<a data-name="-125305720%2FClasslikes%2F-1369171853" anchor-label="NETWORK" id="-125305720%2FClasslikes%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+<a data-name="-1321602429%2FClasslikes%2F-1369171853" anchor-label="NETWORK_API" id="-1321602429%2FClasslikes%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
           <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
-                  <div><a href="-n-e-t-w-o-r-k/index.html">NETWORK</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-125305720%2FClasslikes%2F-1369171853"></span>
+                  <div><a href="-n-e-t-w-o-r-k_-a-p-i/index.html">NETWORK_API</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1321602429%2FClasslikes%2F-1369171853"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><a href="-n-e-t-w-o-r-k/index.html">NETWORK</a></div></div><div class="brief "><p class="paragraph">Requests and responses to the Braze backend, retries, rate limits, and SDK Authentication.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><a href="-n-e-t-w-o-r-k_-a-p-i/index.html">NETWORK_API</a></div></div><div class="brief "><p class="paragraph">Requests and responses to the Braze backend, API errors, retries, rate limits, and SDK Authentication.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1670590058%2FClasslikes%2F-1369171853" anchor-label="NETWORK_REALTIME" id="1670590058%2FClasslikes%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+          <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-e-t-w-o-r-k_-r-e-a-l-t-i-m-e/index.html">NETWORK_REALTIME</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1670590058%2FClasslikes%2F-1369171853"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><a href="-n-e-t-w-o-r-k_-r-e-a-l-t-i-m-e/index.html">NETWORK_REALTIME</a></div></div><div class="brief "><p class="paragraph">The realtime connection to Braze (DUST), its updates, and its errors.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -298,21 +313,6 @@
               </div>
             </div>
           </div>
-<a data-name="-1241713376%2FClasslikes%2F-1369171853" anchor-label="DUST" id="-1241713376%2FClasslikes%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
-          <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="-d-u-s-t/index.html">DUST</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1241713376%2FClasslikes%2F-1369171853"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><a href="-d-u-s-t/index.html">DUST</a></div></div><div class="brief "><p class="paragraph">The Dust connection.</p></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
 <a data-name="-1252473835%2FClasslikes%2F-1369171853" anchor-label="STORAGE" id="-1252473835%2FClasslikes%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
           <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
             <div class="main-subrow keyValue ">
@@ -339,6 +339,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><a href="-e-v-e-n-t_-b-u-s/index.html">EVENT_BUS</a></div></div><div class="brief "><p class="paragraph">Android only. Internal event bus traffic. VERBOSE only.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1515688276%2FClasslikes%2F-1369171853" anchor-label="BRAZE_UNITY" id="-1515688276%2FClasslikes%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+          <div class="table-row table-row_content" data-togglable="ENTRY" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-b-r-a-z-e_-u-n-i-t-y/index.html">BRAZE_UNITY</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1515688276%2FClasslikes%2F-1369171853"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><a href="-b-r-a-z-e_-u-n-i-t-y/index.html">BRAZE_UNITY</a></div></div><div class="brief "><p class="paragraph">Android only. Unity plugin bridge code that does not belong to a more specific feature. Not <code class="lang-kotlin">Unity</code>, which is the tag of the Unity engine's own logs.</p></div></div></div>
                 </div>
               </div>
             </div>

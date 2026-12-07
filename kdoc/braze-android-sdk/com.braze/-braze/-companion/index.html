@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-45.0.1        </div>
+45.1.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
@@ -354,6 +354,21 @@
               </div>
             </div>
           </div>
+<a data-name="372250999%2FProperties%2F-1369171853" anchor-label="reregisterGeofencesAfterBoot" id="372250999%2FProperties%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="reregister-geofences-after-boot.html"><span>reregister</span><wbr></wbr><span>Geofences</span><wbr></wbr><span>After</span><wbr></wbr><span><span>Boot</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="372250999%2FProperties%2F-1369171853"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="reregister-geofences-after-boot.html">reregisterGeofencesAfterBoot</a><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/concurrent/atomic/AtomicBoolean.html">AtomicBoolean</a></div><div class="brief "><p class="paragraph">Set by <a href="clear-registered-geofence-cache-on-boot.html">clearRegisteredGeofenceCacheOnBoot</a> before checking whether geofence setup has already run. Consumed once, after the geofence manager exists, so a boot still registers when the first setup read the previous boot's cache.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="261618438%2FProperties%2F-1369171853" anchor-label="sdkEnablementProvider" id="261618438%2FProperties%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
             <div class="main-subrow keyValue ">
@@ -478,6 +493,21 @@
               </div>
             </div>
           </div>
+<a data-name="179412356%2FFunctions%2F-1369171853" anchor-label="clearRegisteredGeofenceCacheOnBoot" id="179412356%2FFunctions%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear-registered-geofence-cache-on-boot.html"><span>clear</span><wbr></wbr><span>Registered</span><wbr></wbr><span>Geofence</span><wbr></wbr><span>Cache</span><wbr></wbr><span>On</span><wbr></wbr><span><span>Boot</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="179412356%2FFunctions%2F-1369171853"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">internal </span><span class="token keyword">fun </span><a href="clear-registered-geofence-cache-on-boot.html"><span class="token function">clearRegisteredGeofenceCacheOnBoot</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Clears the registered-geofence cache and registers again on a device that cannot read <a href="https://developer.android.com/reference/kotlin/android/provider/Settings.Global.html#boot_count">android.provider.Settings.Global.BOOT_COUNT</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="605398223%2FFunctions%2F-1369171853" anchor-label="clearSharedPreferencesData" id="605398223%2FFunctions%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
             <div class="main-subrow keyValue ">
@@ -504,6 +534,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="configure.html"><span class="token function">configure</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="../../../com.braze.configuration/-braze-config/index.html">BrazeConfig</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Optional static method to set configuration values for the Braze singleton, overriding whatever values are present in the braze.xml. Calling this method at the beginning of each app run is encouraged.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-881414588%2FFunctions%2F-1369171853" anchor-label="consumeRegisteredGeofenceReregistrationAfterBoot" id="-881414588%2FFunctions%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="consume-registered-geofence-reregistration-after-boot.html"><span>consume</span><wbr></wbr><span>Registered</span><wbr></wbr><span>Geofence</span><wbr></wbr><span>Reregistration</span><wbr></wbr><span>After</span><wbr></wbr><span><span>Boot</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-881414588%2FFunctions%2F-1369171853"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><span class="token keyword">internal </span><span class="token keyword">fun </span><a href="consume-registered-geofence-reregistration-after-boot.html"><span class="token function">consumeRegisteredGeofenceReregistrationAfterBoot</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
                 </div>
               </div>
             </div>

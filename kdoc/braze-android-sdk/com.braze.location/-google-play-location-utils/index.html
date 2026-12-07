@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-45.0.1        </div>
+45.1.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
@@ -114,7 +114,22 @@
     <div class="tabs-section-body">
       <div data-togglable="FUNCTION">
         <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="1400777929%2FFunctions%2F-1369171853" anchor-label="deleteRegisteredGeofenceCache" id="1400777929%2FFunctions%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+        <div class="table"><a data-name="-1210880269%2FFunctions%2F-1369171853" anchor-label="currentDeviceBootCount" id="-1210880269%2FFunctions%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="current-device-boot-count.html"><span>current</span><wbr></wbr><span>Device</span><wbr></wbr><span>Boot</span><wbr></wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1210880269%2FFunctions%2F-1369171853"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">fun </span><a href="current-device-boot-count.html"><span class="token function">currentDeviceBootCount</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1400777929%2FFunctions%2F-1369171853" anchor-label="deleteRegisteredGeofenceCache" id="1400777929%2FFunctions%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -125,6 +140,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="delete-registered-geofence-cache.html"><span class="token function">deleteRegisteredGeofenceCache</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">dataStoreProvider<span class="token operator">: </span><a href="../../com.braze.storage/-geofence-data-store-provider/index.html">GeofenceDataStoreProvider</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Delete the cache of registered geofences. This will cause any geofences passed to .registerGeofencesWithGooglePlayIfNecessary on the next call to that method to be registered.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="960640859%2FFunctions%2F-1369171853" anchor-label="registeredGeofencesForCurrentBoot" id="960640859%2FFunctions%2F-1369171853" data-filterable-set=":android-sdk-ui/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":android-sdk-ui/release" data-filterable-set=":android-sdk-ui/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="registered-geofences-for-current-boot.html"><span>registered</span><wbr></wbr><span>Geofences</span><wbr></wbr><span>For</span><wbr></wbr><span>Current</span><wbr></wbr><span><span>Boot</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="960640859%2FFunctions%2F-1369171853"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":android-sdk-ui/release"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">fun </span><a href="registered-geofences-for-current-boot.html"><span class="token function">registeredGeofencesForCurrentBoot</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">dataStoreProvider<span class="token operator">: </span><a href="../../com.braze.storage/-geofence-data-store-provider/index.html">GeofenceDataStoreProvider</a><span class="token punctuation">, </span></span><span class="parameter ">storedGeofences<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../com.braze.models/-braze-geofence/index.html">BrazeGeofence</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../com.braze.models/-braze-geofence/index.html">BrazeGeofence</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Google Play services drops geofence registrations on reboot, but the local cache does not. A cache written on another boot must not suppress registration.</p></div></div></div>
                 </div>
               </div>
             </div>
