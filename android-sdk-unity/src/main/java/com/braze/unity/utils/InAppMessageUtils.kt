@@ -6,6 +6,7 @@ import com.braze.models.inappmessage.IInAppMessage
 import com.braze.models.inappmessage.IInAppMessageImmersive
 import com.braze.support.BrazeLogger.Priority.W
 import com.braze.support.BrazeLogger.brazelog
+import com.braze.support.logging.LogCategory
 
 /**
  * Utility methods for deserializing and logging analytics on in-app messages
@@ -39,7 +40,7 @@ object InAppMessageUtils {
         if (inAppMessage != null) {
             inAppMessage.logClick()
         } else {
-            brazelog(W) {
+            brazelog(LogCategory.IN_APP_MESSAGES, W) {
                 "The in-app message is null. Not logging in-app message click."
             }
         }
@@ -56,7 +57,9 @@ object InAppMessageUtils {
         buttonId: Int,
     ) {
         if (inAppMessage == null) {
-            brazelog(W) { "The in-app message is null. Not logging in-app message button $buttonId click." }
+            brazelog(LogCategory.IN_APP_MESSAGES, W) {
+                "The in-app message is null. Not logging in-app message button $buttonId click."
+            }
             return
         }
         if (inAppMessage is IInAppMessageImmersive) {
@@ -64,7 +67,7 @@ object InAppMessageUtils {
                 .firstOrNull { it.id == buttonId }
                 ?.let { inAppMessage.logButtonClick(it) }
         } else {
-            brazelog(W) {
+            brazelog(LogCategory.IN_APP_MESSAGES, W) {
                 "The in-app message isn't an instance of InAppMessageImmersive. " +
                     "Not logging in-app message button click."
             }
@@ -80,7 +83,7 @@ object InAppMessageUtils {
         if (inAppMessage != null) {
             inAppMessage.logImpression()
         } else {
-            brazelog(W) {
+            brazelog(LogCategory.IN_APP_MESSAGES, W) {
                 "The in-app message is null, Not logging in-app message impression."
             }
         }

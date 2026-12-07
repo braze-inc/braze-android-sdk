@@ -53,7 +53,7 @@
       android:name=".activity.ComposeActivity"
       android:exported="true"
       android:label="Compose Activity"
-      android:theme="@android:style/Theme.Material.Light.NoActionBar.TranslucentDecor">
+      android:theme="@android:style/Theme.Material.Light.NoActionBar">
     </activity>
     <activity
       android:name=".activity.SampleActivity"

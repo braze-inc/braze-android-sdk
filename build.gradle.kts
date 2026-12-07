@@ -8,16 +8,15 @@ plugins {
 extra["compileSdkVersion"] = 37
 extra["minSdkVersion"] = 21
 extra["targetSdkVersion"] = 37
-extra["appVersionName"] = "45.0.1"
+extra["appVersionName"] = "45.1.0"
 
 subprojects {
     repositories {
-        maven { url = uri("https://braze-inc.github.io/braze-android-sdk/sdk") }
         mavenLocal()
         google()
         mavenCentral()
     }
 
     group = "com.braze"
-    version = "45.0.1"
+    version = "45.1.0"
 }

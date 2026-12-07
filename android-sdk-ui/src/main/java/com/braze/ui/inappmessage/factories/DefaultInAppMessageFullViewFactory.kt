@@ -2,6 +2,7 @@ package com.braze.ui.inappmessage.factories
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Context
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.RelativeLayout
@@ -17,6 +18,7 @@ import com.braze.ui.inappmessage.views.InAppMessageBaseView
 import com.braze.ui.inappmessage.views.InAppMessageFullView
 import com.braze.ui.inappmessage.views.InAppMessageImageView
 import com.braze.ui.support.convertDpToPixels
+import com.braze.ui.support.doOnceLaidOutWithPositiveHeight
 import com.braze.ui.support.isRunningOnTablet
 import com.braze.ui.support.setHeightOnViewLayoutParams
 import kotlin.math.min
@@ -70,44 +72,51 @@ open class DefaultInAppMessageFullViewFactory : IInAppMessageViewFactory {
         resetLayoutParamsIfAppropriate(activity, inAppMessageFull, view)
         view.setupDirectionalNavigation(inAppMessageFull.messageButtons.size)
 
-        // Get the scrollView, if it exists. For graphic full, it will not
-        val scrollView = view.findViewById<View>(R.id.com_braze_inappmessage_full_scrollview)
-        if (scrollView != null) {
-            val allContentParent = view.findViewById<View>(R.id.com_braze_inappmessage_full_all_content_parent)
-            scrollView.post {
-                // Get the parent height
-                val parentHeight = allContentParent.height
-
-                // Half of that is the Image
-                // So we have another half allotted for us + some margins + the buttons
-                val halfHeight = parentHeight / 2
-
-                // Compute the rest of the height for the ScrollView + buttons + margins
-                val contentView = view.findViewById<View>(R.id.com_braze_inappmessage_full_text_and_button_content_parent)
-                val layoutParams = contentView.layoutParams as MarginLayoutParams
-                var nonScrollViewHeight = layoutParams.bottomMargin + layoutParams.topMargin
-                if (inAppMessageFull.messageButtons.isNotEmpty()) {
-                    // Account for all appropriate height / margins
-                    nonScrollViewHeight +=
-                        convertDpToPixels(
-                            applicationContext,
-                            BUTTONS_PRESENT_SCROLLVIEW_EXCESS_HEIGHT_VALUE_IN_DP.toDouble(),
-                        ).toInt()
-                }
-
-                // The remaining height is the MOST that the scrollView can take up
-                val scrollViewAppropriateHeight =
-                    min(scrollView.height, halfHeight - nonScrollViewHeight)
-
-                // Now set that height for the ScrollView
-                setHeightOnViewLayoutParams(scrollView, scrollViewAppropriateHeight)
-
-                // Request another layout since we changed bounds for everything
-                scrollView.requestLayout()
-                view.messageImageView?.requestLayout()
-            }
-        }
+        capTextAreaAndSizeImageOnceLaidOut(view, inAppMessageFull, applicationContext)
         return view
+    }
+
+    /**
+     * Once the content has been laid out with a real height, caps the text [ScrollView] to the half
+     * of the content not taken by the image and re-measures the image to half of the content height.
+     *
+     * The image view derives its height from its parent's laid out height, so this must not run
+     * before that parent has been laid out. For graphic full, there is no scroll view and nothing to do.
+     */
+    private fun capTextAreaAndSizeImageOnceLaidOut(
+        view: InAppMessageFullView,
+        inAppMessageFull: InAppMessageFull,
+        applicationContext: Context,
+    ) {
+        val scrollView = view.findViewById<View>(R.id.com_braze_inappmessage_full_scrollview) ?: return
+        val allContentParent = view.findViewById<View>(R.id.com_braze_inappmessage_full_all_content_parent)
+        allContentParent.doOnceLaidOutWithPositiveHeight {
+            val halfHeight = allContentParent.height / 2
+            val nonScrollViewHeight = getNonScrollViewHeight(view, inAppMessageFull, applicationContext)
+            val textAreaMaxHeight = (halfHeight - nonScrollViewHeight).coerceAtLeast(0)
+            setHeightOnViewLayoutParams(scrollView, min(scrollView.height, textAreaMaxHeight))
+            scrollView.requestLayout()
+            view.messageImageView?.requestLayout()
+        }
+    }
+
+    private fun getNonScrollViewHeight(
+        view: InAppMessageFullView,
+        inAppMessageFull: InAppMessageFull,
+        applicationContext: Context,
+    ): Int {
+        val contentView = view.findViewById<View>(R.id.com_braze_inappmessage_full_text_and_button_content_parent)
+        val layoutParams = contentView.layoutParams as MarginLayoutParams
+        val marginsHeight = layoutParams.bottomMargin + layoutParams.topMargin
+        if (inAppMessageFull.messageButtons.isEmpty()) {
+            return marginsHeight
+        }
+        val buttonsHeight =
+            convertDpToPixels(
+                applicationContext,
+                BUTTONS_PRESENT_SCROLLVIEW_EXCESS_HEIGHT_VALUE_IN_DP.toDouble(),
+            ).toInt()
+        return marginsHeight + buttonsHeight
     }
 
     /**

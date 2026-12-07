@@ -43,8 +43,8 @@ class BrazeLogEntryClassifier {
 
     @Suppress("ReturnCount")
     private fun classifyMessage(message: String): Classification? {
-        // HTTP request/response pairs logged by LoggedHttpDecorator. These are the most
-        // useful entries: they carry headers, URL, and the full JSON payload/body.
+        // HTTP request/response records logged by LoggedHttpDecorator. These are the most
+        // useful entries: at VERBOSE they carry headers, URL, and the full JSON payload/body.
         if (message.startsWith(MAKING_REQUEST_PREFIX)) {
             return Classification(NetworkLogEntry.Direction.REQUEST, TAG_HTTP)
         }
@@ -102,8 +102,8 @@ class BrazeLogEntryClassifier {
 
     companion object {
         // LoggedHttpDecorator.logRequest / logResponse
-        private const val MAKING_REQUEST_PREFIX = "Making request with id =>"
-        private const val MADE_REQUEST_PREFIX = "Made request with id =>"
+        private const val MAKING_REQUEST_PREFIX = "HTTP request sent"
+        private const val MADE_REQUEST_PREFIX = "HTTP response received"
 
         // RequestFramework.kt
         private const val REQUEST_SUCCESS_PREFIX = "Request success received for"

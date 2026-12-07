@@ -8,8 +8,8 @@ import com.braze.events.FeatureFlagsUpdatedEvent
 import com.braze.models.inappmessage.IInAppMessage
 import com.braze.support.BrazeLogger.Priority.V
 import com.braze.support.BrazeLogger.brazelog
-import com.braze.support.BrazeLogger.getBrazeLogTag
 import com.braze.support.constructJsonArray
+import com.braze.support.logging.LogCategory
 import com.unity3d.player.UnityPlayer
 import org.json.JSONObject
 
@@ -19,7 +19,6 @@ import org.json.JSONObject
  * configured Unity GameObject and callback method.
  */
 object MessagingUtils {
-    private val TAG = getBrazeLogTag(MessagingUtils::class.java)
     private const val BRAZE_INTERNAL_GAME_OBJECT = "BrazeInternalCallback"
 
     /** C# method names on the internal Braze Unity component that receive in-app message lifecycle events. */
@@ -47,20 +46,20 @@ object MessagingUtils {
         inAppMessage: IInAppMessage,
     ): Boolean {
         if (unityGameObjectName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity GameObject configured to receive" +
                     " in app messages. Not sending the message to Unity."
             }
             return false
         }
         if (unityCallbackFunctionName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity callback method name registered to receive in app messages in " +
                     "the braze.xml configuration file. Not sending the message to Unity."
             }
             return false
         }
-        brazelog(TAG) { "Sending a message to $unityGameObjectName:$unityCallbackFunctionName." }
+        brazelog(LogCategory.BRAZE_UNITY) { "Sending a message to $unityGameObjectName:$unityCallbackFunctionName." }
         UnityPlayer.UnitySendMessage(unityGameObjectName, unityCallbackFunctionName, inAppMessage.forJsonPut().toString())
         return true
     }
@@ -79,20 +78,22 @@ object MessagingUtils {
         event: BrazePushEvent,
     ): Boolean {
         if (unityGameObjectName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "No Unity game object configured to " +
                     "receive ${event.eventType} messages. Not sending the message to Unity."
             }
             return false
         }
         if (unityCallbackFunctionName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity callback method name registered to receive ${event.eventType} messages " +
                     "in the braze.xml configuration file. Not sending the message to Unity."
             }
             return false
         }
-        brazelog(TAG) { "Sending a ${event.eventType} message to $unityGameObjectName:$unityCallbackFunctionName." }
+        brazelog(LogCategory.BRAZE_UNITY) {
+            "Sending a ${event.eventType} message to $unityGameObjectName:$unityCallbackFunctionName."
+        }
         UnityPlayer.UnitySendMessage(
             unityGameObjectName,
             unityCallbackFunctionName,
@@ -115,14 +116,14 @@ object MessagingUtils {
         contentCardsUpdatedEvent: ContentCardsUpdatedEvent,
     ): Boolean {
         if (unityGameObjectName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity GameObject configured " +
                     "to receive Content Cards updated event messages. Not sending the message to Unity."
             }
             return false
         }
         if (unityCallbackFunctionName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity callback method name registered to receive Content " +
                     "Cards updated event messages in the braze.xml configuration file. Not sending the message to Unity."
             }
@@ -132,7 +133,9 @@ object MessagingUtils {
             JSONObject()
                 .put("mContentCards", contentCardsUpdatedEvent.allCards.constructJsonArray())
                 .put("mFromOfflineStorage", contentCardsUpdatedEvent.isFromOfflineStorage)
-        brazelog(TAG) { "Sending a Content Cards update message to $unityGameObjectName:$unityCallbackFunctionName." }
+        brazelog(LogCategory.BRAZE_UNITY) {
+            "Sending a Content Cards update message to $unityGameObjectName:$unityCallbackFunctionName."
+        }
         UnityPlayer.UnitySendMessage(unityGameObjectName, unityCallbackFunctionName, json.toString())
         return true
     }
@@ -151,14 +154,14 @@ object MessagingUtils {
         featureFlagsUpdatedEvent: FeatureFlagsUpdatedEvent,
     ): Boolean {
         if (unityGameObjectName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity GameObject configured " +
                     "to receive Feature Flags updated event messages. Not sending the message to Unity."
             }
             return false
         }
         if (unityCallbackFunctionName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity callback method name registered to receive Feature " +
                     "Flags updated event messages in the braze.xml configuration file. Not sending the message to Unity."
             }
@@ -167,7 +170,9 @@ object MessagingUtils {
         val json =
             JSONObject()
                 .put("featureFlags", featureFlagsUpdatedEvent.featureFlags.constructJsonArray())
-        brazelog(TAG) { "Sending Feature Flags update message to $unityGameObjectName:$unityCallbackFunctionName." }
+        brazelog(LogCategory.BRAZE_UNITY) {
+            "Sending Feature Flags update message to $unityGameObjectName:$unityCallbackFunctionName."
+        }
         UnityPlayer.UnitySendMessage(unityGameObjectName, unityCallbackFunctionName, json.toString())
         return true
     }
@@ -186,14 +191,14 @@ object MessagingUtils {
         sdkAuthError: BrazeSdkAuthenticationErrorEvent,
     ): Boolean {
         if (unityGameObjectName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity GameObject configured " +
                     "to receive SDK Authentication Failure event messages. Not sending the message to Unity."
             }
             return false
         }
         if (unityCallbackFunctionName.isNullOrBlank()) {
-            brazelog(TAG) {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "There is no Unity callback method name registered to receive " +
                     "SDK Authentication Failure event messages in the braze.xml configuration file. Not sending the message to Unity."
             }
@@ -206,7 +211,9 @@ object MessagingUtils {
                 .put("userId", sdkAuthError.userId)
                 .put("signature", sdkAuthError.signature)
 
-        brazelog(TAG) { "Sending an SDK Authentication Failure message to $unityGameObjectName:$unityCallbackFunctionName." }
+        brazelog(LogCategory.BRAZE_UNITY) {
+            "Sending an SDK Authentication Failure message to $unityGameObjectName:$unityCallbackFunctionName."
+        }
         UnityPlayer.UnitySendMessage(unityGameObjectName, unityCallbackFunctionName, json.toString())
         return true
     }
@@ -218,7 +225,7 @@ object MessagingUtils {
         method: BrazeInternalComponentMethod,
         json: String,
     ) {
-        brazelog(TAG, V) {
+        brazelog(LogCategory.BRAZE_UNITY, V) {
             "Sending a Braze Internal Component message to $BRAZE_INTERNAL_GAME_OBJECT:${method.methodName} with json: $json"
         }
         UnityPlayer.UnitySendMessage(BRAZE_INTERNAL_GAME_OBJECT, method.methodName, json)

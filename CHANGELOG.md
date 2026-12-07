@@ -1,3 +1,22 @@
+## 45.1.0
+
+[Release Date](https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.1.0)
+
+##### Fixed
+- Fixed an issue where a failed push image download delayed the notification. The notification is now posted after one attempt, without the image when that attempt fails.
+- Fixed an issue where a Full in-app message with text and an image could show no image, with the text at the top of the screen, after the app resumes from the background.
+- Fixed an issue where geofences were not re-registered after some device reboots, so geofence-triggered campaigns did not fire until the next cold start. See [#120](https://github.com/braze-inc/braze-android-sdk/issues/120).
+- Fixed an issue where a templated In-App Message aborted with Liquid `abort_message` could delay or prevent the fallback In-App Message from displaying within its trigger window.
+- Fixed an issue where the SDK could still send a templated In-App Message request after the message's display window had ended.
+- Fixed HTML In-App Message safe-area values (`--braze-safe-area-inset-*` and `brazeSafeAreaInsetsChanged`) reporting physical pixels on screens denser than mdpi. Values are now CSS pixels, so a 48dp navigation bar is `48px`. See [#121](https://github.com/braze-inc/braze-android-sdk/issues/121).
+- Fixed an issue where backgrounding the app could log a connection error at ERROR. When the SDK closes a connection that is still being set up, it now logs a cancellation at DEBUG. See [#122](https://github.com/braze-inc/braze-android-sdk/issues/122).
+
+##### Changed
+- `changeUser()` now rejects user IDs longer than 987 bytes, down from 997 bytes.
+  - `Constants.USER_ID_MAX_LENGTH_BYTES` is now 987.
+  - User IDs already stored on the device that are longer than 987 bytes are truncated to 987 bytes on the next app launch.
+- HTTP request and response logs now print one summary line each at DEBUG. Headers and JSON bodies are added at VERBOSE, replacing the `Making request with id =>` and `Made request with id =>` logs.
+
 ## 45.0.1
 
 [Release Date](https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.0.1)
@@ -15,7 +34,7 @@
   - Defaults to `false`.
 ##### Changed
 - `BrazeLogger.onLoggedCallback` now only receives logs at or above `BrazeLogger.logLevel`. Previously, some SDK logs below the log level, such as DEBUG and VERBOSE logs, were also delivered to the callback. To receive them, set `BrazeLogger.logLevel` to the level you need, for example `BrazeLogger.enableVerboseLogging()`.
-- Logs now use stable feature log tags (`User`, `Session`, `Events`, `Network`, `InAppMessages`, `ContentCards`, `Banners`, `FeatureFlags`, `Push`, `Location`, `Dust`, `Storage`, `EventBus`) instead of `Braze v<version> .<class>`. Logs that belong to no feature use the `Braze` tag. If you filter SDK logs by tag, update your filters.
+- Logs now use stable feature log tags (`User`, `Session`, `Events`, `Network (API)`, `Network (Realtime)`, `InAppMessages`, `ContentCards`, `Banners`, `FeatureFlags`, `Push`, `Location`, `Storage`, `EventBus`) instead of `Braze v<version> .<class>`. Logs that belong to no feature use the `Braze` tag. If you filter SDK logs by tag, update your filters.
 
 ## 45.0.0
 

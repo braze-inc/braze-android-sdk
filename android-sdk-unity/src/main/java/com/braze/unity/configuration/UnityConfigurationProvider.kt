@@ -4,6 +4,7 @@ import android.content.Context
 import com.braze.configuration.CachedConfigurationProvider
 import com.braze.enums.DataStoreKey
 import com.braze.support.BrazeLogger.brazelog
+import com.braze.support.logging.LogCategory
 import com.braze.ui.inappmessage.InAppMessageOperation
 import com.braze.ui.inappmessage.InAppMessageOperation.Companion.fromValue
 import com.braze.unity.enums.UnityMessageType
@@ -109,7 +110,7 @@ class UnityConfigurationProvider(
     ) {
         val messageType = UnityMessageType.getTypeFromValue(messageTypeValue)
         if (messageType == null) {
-            brazelog {
+            brazelog(LogCategory.BRAZE_UNITY) {
                 "Got bad message type $messageTypeValue. Cannot configure a listener on object " +
                     "$gameObject for method $methodName"
             }

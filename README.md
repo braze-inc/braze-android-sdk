@@ -23,8 +23,8 @@ repositories {
 }
 // ...
 dependencies {
-  `implementation 'com.braze:android-sdk-ui:45.0.+'`
-  `implementation 'com.braze:android-sdk-location:45.0.+'`
+  `implementation 'com.braze:android-sdk-ui:45.1.+'`
+  `implementation 'com.braze:android-sdk-location:45.1.+'`
 }
 // ...
 ```

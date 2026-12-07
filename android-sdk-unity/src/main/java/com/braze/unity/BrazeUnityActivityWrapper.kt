@@ -10,6 +10,7 @@ import com.braze.models.inappmessage.MessageButton
 import com.braze.support.BrazeLogger.Priority.I
 import com.braze.support.BrazeLogger.Priority.V
 import com.braze.support.BrazeLogger.brazelog
+import com.braze.support.logging.LogCategory
 import com.braze.ui.activities.ContentCardsActivity
 import com.braze.ui.inappmessage.BrazeInAppMessageManager
 import com.braze.ui.inappmessage.InAppMessageOperation
@@ -63,11 +64,13 @@ class BrazeUnityActivityWrapper {
             EventSubscriberFactory.createSdkAuthenticationFailureSubscriber(config),
         )
         if (config.autoSetInAppMessageManagerListener) {
-            brazelog(I) { "Automatically setting In App Message Manager listener in BrazeUnityActivityWrapper." }
+            brazelog(LogCategory.BRAZE_UNITY, I) {
+                "Automatically setting In App Message Manager listener in BrazeUnityActivityWrapper."
+            }
             setInAppMessageListener()
         }
         nextInAppMessageDisplayOperation = config.initialInAppMessageDisplayOperation
-        brazelog(I) { "Finished onCreateCalled setup" }
+        brazelog(LogCategory.BRAZE_UNITY, I) { "Finished onCreateCalled setup" }
     }
 
     /**
@@ -133,7 +136,7 @@ class BrazeUnityActivityWrapper {
             ->
                 action.inAppMessageOperation?.let { nextInAppMessageDisplayOperation = it }
             else -> {
-                brazelog(V) { "Failed to map unity IAM manager action value: $action" }
+                brazelog(LogCategory.BRAZE_UNITY, V) { "Failed to map unity IAM manager action value: $action" }
                 // Do nothing
             }
         }
@@ -160,19 +163,19 @@ class BrazeUnityActivityWrapper {
      * in-app message lifecycle events to the Unity layer via [MessagingUtils].
      */
     fun setInAppMessageListener() {
-        brazelog(I) { "Setting in app message manager custom listener." }
+        brazelog(LogCategory.BRAZE_UNITY, I) { "Setting in app message manager custom listener." }
         BrazeInAppMessageManager.getInstance().setCustomInAppMessageManagerListener(
             object : DefaultInAppMessageManagerListener() {
                 override fun beforeInAppMessageDisplayed(inAppMessage: IInAppMessage): InAppMessageOperation {
                     super.beforeInAppMessageDisplayed(inAppMessage)
-                    brazelog(V) { "Unity custom IAM listener method beforeInAppMessageDisplayed called." }
+                    brazelog(LogCategory.BRAZE_UNITY, V) { "Unity custom IAM listener method beforeInAppMessageDisplayed called." }
                     MessagingUtils.sendToBrazeInternalComponent(
                         BrazeInternalComponentMethod.BEFORE_IAM_DISPLAYED,
                         inAppMessage.forJsonPut().toString(),
                     )
                     // If this was requested, override whatever was set previously
                     return if (wasInAppMessageDisplayRequested) {
-                        brazelog {
+                        brazelog(LogCategory.BRAZE_UNITY) {
                             "In App Message display requested, not using " +
                                 "previously set value of $nextInAppMessageDisplayOperation"
                         }
@@ -185,7 +188,7 @@ class BrazeUnityActivityWrapper {
 
                 override fun onInAppMessageDismissed(inAppMessage: IInAppMessage) {
                     super.onInAppMessageDismissed(inAppMessage)
-                    brazelog(V) { "Unity custom IAM listener method onInAppMessageDismissed called." }
+                    brazelog(LogCategory.BRAZE_UNITY, V) { "Unity custom IAM listener method onInAppMessageDismissed called." }
                     MessagingUtils.sendToBrazeInternalComponent(
                         BrazeInternalComponentMethod.ON_IAM_DISMISSED,
                         inAppMessage.forJsonPut().toString(),
@@ -193,7 +196,7 @@ class BrazeUnityActivityWrapper {
                 }
 
                 override fun onInAppMessageClicked(inAppMessage: IInAppMessage): Boolean {
-                    brazelog(V) { "Unity custom IAM listener method onInAppMessageClicked called." }
+                    brazelog(LogCategory.BRAZE_UNITY, V) { "Unity custom IAM listener method onInAppMessageClicked called." }
                     MessagingUtils.sendToBrazeInternalComponent(
                         BrazeInternalComponentMethod.ON_IAM_CLICKED,
                         inAppMessage.forJsonPut().toString(),
@@ -205,7 +208,7 @@ class BrazeUnityActivityWrapper {
                     inAppMessage: IInAppMessage,
                     button: MessageButton,
                 ): Boolean {
-                    brazelog(V) { "Unity custom IAM listener method onInAppMessageButtonClicked called." }
+                    brazelog(LogCategory.BRAZE_UNITY, V) { "Unity custom IAM listener method onInAppMessageButtonClicked called." }
                     val jsonArray =
                         JSONArray()
                             .put(inAppMessage.forJsonPut().toString())

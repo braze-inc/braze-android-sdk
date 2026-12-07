@@ -8,7 +8,7 @@ import com.braze.events.FeatureFlagsUpdatedEvent
 import com.braze.events.IEventSubscriber
 import com.braze.events.InAppMessageEvent
 import com.braze.support.BrazeLogger.brazelog
-import com.braze.support.BrazeLogger.getBrazeLogTag
+import com.braze.support.logging.LogCategory
 import com.braze.unity.configuration.UnityConfigurationProvider
 import com.braze.unity.utils.MessagingUtils.sendContentCardsUpdatedEventToUnity
 import com.braze.unity.utils.MessagingUtils.sendFeatureFlagsUpdatedEventToUnity
@@ -21,8 +21,6 @@ import com.braze.unity.utils.MessagingUtils.sendSdkAuthErrorEventToUnity
  * events to the Unity player via [MessagingUtils].
  */
 object EventSubscriberFactory {
-    private val TAG = getBrazeLogTag(EventSubscriberFactory::class.java)
-
     /**
      * Creates a subscriber that forwards [InAppMessageEvent] payloads to Unity.
      *
@@ -37,7 +35,7 @@ object EventSubscriberFactory {
                     config.inAppMessageListenerCallbackMethodName,
                     inAppMessageEvent.inAppMessage,
                 )
-            brazelog(TAG) { "Did send in-app message event to Unity Player?: $isInAppMessageEventSent" }
+            brazelog(LogCategory.BRAZE_UNITY) { "Did send in-app message event to Unity Player?: $isInAppMessageEventSent" }
         }
 
     /**
@@ -54,7 +52,7 @@ object EventSubscriberFactory {
                     config.contentCardsUpdatedListenerCallbackMethodName,
                     contentCardsUpdatedEvent,
                 )
-            brazelog(TAG) { "Did send Content Cards updated event to Unity Player?: $isContentCardsEventSent" }
+            brazelog(LogCategory.BRAZE_UNITY) { "Did send Content Cards updated event to Unity Player?: $isContentCardsEventSent" }
         }
 
     /**
@@ -71,7 +69,9 @@ object EventSubscriberFactory {
                     config.featureFlagsUpdatedListenerCallbackMethodName,
                     featureFlagsUpdatedEvent,
                 )
-            brazelog(TAG) { "Did send Content Cards updated event to Unity Player?: $isFeatureFlagUpdatedEventSent" }
+            brazelog(LogCategory.BRAZE_UNITY) {
+                "Did send Content Cards updated event to Unity Player?: $isFeatureFlagUpdatedEventSent"
+            }
         }
 
     /**
@@ -88,7 +88,7 @@ object EventSubscriberFactory {
                     config.sdkAuthenticationFailureListenerCallbackMethodName,
                     sdkAuthErrorEvent,
                 )
-            brazelog { "Did send SDK Authentication failure event to Unity Player?: $isSdkAuthErrorSent" }
+            brazelog(LogCategory.BRAZE_UNITY) { "Did send SDK Authentication failure event to Unity Player?: $isSdkAuthErrorSent" }
         }
 
     /**
@@ -119,6 +119,6 @@ object EventSubscriberFactory {
                         )
                 }
             val wasMessageSent = sendPushEventToUnity(gameObject, callback, event)
-            brazelog { "Did send Braze Push event to Unity Player?: $wasMessageSent \nEvent: $event" }
+            brazelog(LogCategory.BRAZE_UNITY) { "Did send Braze Push event to Unity Player?: $wasMessageSent \nEvent: $event" }
         }
 }

@@ -3,13 +3,16 @@ package com.braze.location
 import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
+import android.provider.Settings
 import androidx.annotation.VisibleForTesting
 import com.braze.enums.DataStoreKey
 import com.braze.managers.IBrazeGeofenceLocationUpdateListener
 import com.braze.models.BrazeGeofence
 import com.braze.models.outgoing.BrazeLocation
 import com.braze.storage.GeofenceDataStoreProvider
+import com.braze.support.BrazeLogger.Priority.D
 import com.braze.support.BrazeLogger.Priority.E
+import com.braze.support.BrazeLogger.Priority.I
 import com.braze.support.BrazeLogger.Priority.V
 import com.braze.support.BrazeLogger.Priority.W
 import com.braze.support.BrazeLogger.brazelog
@@ -112,10 +115,56 @@ object GooglePlayLocationUtils {
                 DataStoreKey.REGISTERED_GEOFENCES,
             )
         if (storedGeofences.isEmpty()) {
-            brazelog(LogCategory.LOCATION) { "Did not find stored geofences." }
+            brazelog(LogCategory.LOCATION, D) { "Did not find stored geofences." }
+            return storedGeofences
         }
-        return storedGeofences
+        return registeredGeofencesForCurrentBoot(dataStoreProvider, storedGeofences)
     }
+
+    /**
+     * Google Play services drops geofence registrations on reboot, but the local cache does not.
+     * A cache written on another boot must not suppress registration.
+     *
+     * When the device boot count cannot be read, the cache is reused. That preserves same-boot
+     * behavior on devices that do not expose [Settings.Global.BOOT_COUNT].
+     */
+    private fun registeredGeofencesForCurrentBoot(
+        dataStoreProvider: GeofenceDataStoreProvider,
+        storedGeofences: List<BrazeGeofence>,
+    ): List<BrazeGeofence> {
+        val currentBootCount = currentDeviceBootCount(dataStoreProvider.context) ?: return storedGeofences
+        val storedBootCount = dataStoreProvider.readInt(DataStoreKey.REGISTERED_GEOFENCES_BOOT_COUNT, null)
+        if (storedBootCount == currentBootCount) {
+            return storedGeofences
+        }
+        val reason = if (storedBootCount == null) "missing_boot_count" else "previous_boot"
+        brazelog(LogCategory.LOCATION, I) {
+            "Registered geofence cache ignored  reason=$reason stored_boot=$storedBootCount " +
+                "current_boot=$currentBootCount count=${storedGeofences.size}"
+        }
+        return emptyList()
+    }
+
+    // Per-boot identity is Settings.Global.BOOT_COUNT, which Android only provides on API 24+.
+    // This SDK's minSdk is 21, so on older devices the setting is absent, getInt throws
+    // SettingNotFoundException, and the caller reuses the registered-geofence cache.
+    // InlinedApi is suppressed because the compiler inlines the constant's value, "boot_count".
+    @SuppressLint("InlinedApi")
+    private fun currentDeviceBootCount(context: Context): Int? =
+        try {
+            Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT)
+        } catch (e: Settings.SettingNotFoundException) {
+            brazelog(LogCategory.LOCATION, D) {
+                "Device boot count unavailable. Registered geofence cache will be reused. " +
+                    "error=${e.javaClass.simpleName}"
+            }
+            null
+        } catch (e: Exception) {
+            brazelog(LogCategory.LOCATION, W, e) {
+                "Device boot count unavailable. Registered geofence cache will be reused."
+            }
+            null
+        }
 
     /**
      * Requests a single location update from Google Play Location Services for the given pending intent.
@@ -153,8 +202,9 @@ object GooglePlayLocationUtils {
      */
     @JvmStatic
     fun deleteRegisteredGeofenceCache(dataStoreProvider: GeofenceDataStoreProvider) {
-        brazelog(LogCategory.LOCATION) { "Deleting registered geofence cache." }
+        brazelog(LogCategory.LOCATION, D) { "Deleting registered geofence cache." }
         dataStoreProvider.clearData(DataStoreKey.REGISTERED_GEOFENCES)
+        dataStoreProvider.clearData(DataStoreKey.REGISTERED_GEOFENCES_BOOT_COUNT)
     }
 
     /**
@@ -271,11 +321,16 @@ object GooglePlayLocationUtils {
         newGeofencesToRegister: List<BrazeGeofence>,
         dataStoreProvider: GeofenceDataStoreProvider,
     ) {
-        brazelog(LogCategory.LOCATION) { "Writing registered geofences: $newGeofencesToRegister to local storage." }
+        brazelog(LogCategory.LOCATION, D) { "Writing registered geofences: $newGeofencesToRegister to local storage." }
+
+        // Write the geofence list before the boot count. A crash between the two writes leaves
+        // no boot count, so the next read treats the cache as stale and registers again.
         dataStoreProvider.writeList(
             DataStoreKey.REGISTERED_GEOFENCES,
             newGeofencesToRegister,
         )
+        val bootCount = currentDeviceBootCount(dataStoreProvider.context) ?: return
+        dataStoreProvider.writeData(DataStoreKey.REGISTERED_GEOFENCES_BOOT_COUNT, bootCount)
     }
 
     /**

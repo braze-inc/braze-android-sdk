@@ -101,6 +101,49 @@ fun setHeightOnViewLayoutParams(
 }
 
 /**
+ * Runs [action] exactly once, as soon as this [View] has been laid out with a height greater than 0.
+ *
+ * [action] is always posted, never run on the caller's stack. It is posted right away when the [View]
+ * is already laid out with such a height, and otherwise once a layout pass gives the [View] such a
+ * height. Unlike calling [View.post] up front, this does not depend on the relative timing of the
+ * first layout pass, which can be skipped or delayed (for example while the window of a resuming
+ * Activity is not yet drawn).
+ *
+ * The action is posted instead of run inline because the caller or the layout callback can be inside
+ * a layout pass. The framework clears the pending layout request of the [View] after its layout
+ * listeners run, which would discard any [View.requestLayout] made by [action].
+ *
+ * @param action Invoked on the UI thread, after the layout pass that gave this [View] a height.
+ */
+internal fun View.doOnceLaidOutWithPositiveHeight(action: () -> Unit) {
+    if (isLaidOut && !isLayoutRequested && height > 0) {
+        post(action)
+        return
+    }
+    addOnLayoutChangeListener(
+        object : View.OnLayoutChangeListener {
+            override fun onLayoutChange(
+                view: View,
+                left: Int,
+                top: Int,
+                right: Int,
+                bottom: Int,
+                oldLeft: Int,
+                oldTop: Int,
+                oldRight: Int,
+                oldBottom: Int,
+            ) {
+                if (view.height <= 0) {
+                    return
+                }
+                view.removeOnLayoutChangeListener(this)
+                view.post(action)
+            }
+        },
+    )
+}
+
+/**
  * Checks if the device is in night mode. In Android 10+, this corresponds
  * to "Dark Theme" being enabled by the user.
  */
