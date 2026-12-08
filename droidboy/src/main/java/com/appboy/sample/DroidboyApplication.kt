@@ -358,9 +358,10 @@ class DroidboyApplication : Application() {
      */
     private fun listenForSpecialTabFeatureFlag() {
         @Suppress("DEPRECATION")
-        Braze.getInstance(applicationContext).subscribeToFeatureFlagsUpdates {
+        Braze.getInstance(applicationContext).subscribeToFeatureFlagsUpdates { event ->
             val specialTabFeatureFlagId = "helpful_office_tool_droidboy_tab"
-            val specialTabFlag = Braze.getInstance(applicationContext).getFeatureFlag(specialTabFeatureFlagId)
+            // Braze.getFeatureFlag blocks this Dispatchers.IO callback on the SDK serial thread.
+            val specialTabFlag = event.getFeatureFlag(specialTabFeatureFlagId)
 
             if (specialTabFlag?.enabled == true) {
                 val imageUrl =

@@ -1,3 +1,10 @@
+## 45.1.1
+
+[Release Date](https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.1.1)
+
+##### Fixed
+- Fixed an issue where push registration was missed, and later sends were recorded as uninstalls, when an app's own `FirebaseMessagingService` did not forward the Firebase Installation ID from `onRegistered`.
+
 ## 45.1.0
 
 [Release Date](https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.1.0)

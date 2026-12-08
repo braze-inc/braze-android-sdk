@@ -3,6 +3,7 @@
 # Gradle plugins
 androidGradlePlugin = "9.2.1"
 googleServicesPlugin = "4.5.0"
+cyclonedxBom = "3.5.1"
 
 # Java
 javaToolchain = "17"
@@ -183,6 +184,7 @@ kotlin-allopen-plugin = { module = "org.jetbrains.kotlin:kotlin-allopen", versio
 google-services-plugin = { module = "com.google.gms:google-services", version.ref = "googleServicesPlugin" }
 detekt-gradle-plugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "kotlinDetektFormatter" }
 ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle.ktlint:org.jlleitschuh.gradle.ktlint.gradle.plugin", version.ref = "ktlintGradlePlugin" }
+cyclonedx-gradle-plugin = { module = "org.cyclonedx:cyclonedx-gradle-plugin", version.ref = "cyclonedxBom" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
@@ -195,3 +197,4 @@ detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "kotlinDetektFormat
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradlePlugin" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "kotlinDokka" }
 nexus-publish = { id = "io.github.gradle-nexus.publish-plugin", version.ref = "nexusPublish" }
+cyclonedx-bom = { id = "org.cyclonedx.bom", version.ref = "cyclonedxBom" }
