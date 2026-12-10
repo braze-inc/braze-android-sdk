@@ -18,6 +18,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
 import com.braze.Braze
 import com.braze.BrazeInternal
@@ -402,8 +403,8 @@ object BrazeNotificationUtils {
     /**
      * This method will wake the device using a wake lock if the [android.Manifest.permission.WAKE_LOCK] permission is present in the
      * manifest. If the permission is not present, this does nothing. If the screen is already on,
-     * and the permission is present, this does nothing. If the priority of the incoming notification
-     * is min, this does nothing.
+     * and the permission is present, this does nothing. If notifications are disabled, or if the
+     * incoming notification is blocked or at minimum priority/importance, this does nothing.
      */
     @SuppressLint("WakelockTimeout")
     @Suppress("ReturnCount")
@@ -430,7 +431,13 @@ object BrazeNotificationUtils {
             brazelog(LogCategory.PUSH, E, e) { "Failed to check for TV status during screen wake. Continuing." }
         }
 
-        // Don't wake lock if this is a minimum priority/importance notification.
+        // Don't wake lock if notifications are disabled for the app.
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            brazelog(LogCategory.PUSH) { "Not waking screen because notifications are disabled." }
+            return false
+        }
+
+        // Don't wake lock if this is a blocked or minimum priority/importance notification.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             // Get the channel for this notification
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -439,7 +446,9 @@ object BrazeNotificationUtils {
                 brazelog(LogCategory.PUSH) { "Not waking screen on Android O+ device, could not find notification channel." }
                 return false
             }
-            if (notificationChannel.importance == NotificationManager.IMPORTANCE_MIN) {
+            if (notificationChannel.importance == NotificationManager.IMPORTANCE_NONE ||
+                notificationChannel.importance == NotificationManager.IMPORTANCE_MIN
+            ) {
                 brazelog(
                     LogCategory.PUSH,
                 ) { "Not acquiring wake-lock for Android O+ notification with importance: ${notificationChannel.importance}" }
