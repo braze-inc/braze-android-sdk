@@ -3848,6 +3848,7 @@ $dokka.location:com.braze/Braze/deviceId/#/PointingToDeclaration/braze-android-
 $dokka.location:com.braze/Braze/deviceIdProvider/#/PointingToDeclaration/braze-android-sdk/com.braze/-braze/device-id-provider.html
 $dokka.location:com.braze/Braze/deviceIdProviderLock/#/PointingToDeclaration/braze-android-sdk/com.braze/-braze/device-id-provider-lock.html
 $dokka.location:com.braze/Braze/dismissBanner/#kotlin.String/PointingToDeclaration/braze-android-sdk/com.braze/-braze/dismiss-banner.html
+$dokka.location:com.braze/Braze/dispatchCustomEvent/#kotlin.String#com.braze.models.outgoing.BrazeProperties?#com.braze.models.IBrazeEvent/PointingToDeclaration/braze-android-sdk/com.braze/-braze/dispatch-custom-event.html
 $dokka.location:com.braze/Braze/ensureDeviceIdProvider/#/PointingToDeclaration/braze-android-sdk/com.braze/-braze/ensure-device-id-provider.html
 $dokka.location:com.braze/Braze/externalIEventMessenger/#/PointingToDeclaration/braze-android-sdk/com.braze/-braze/external-i-event-messenger.html
 $dokka.location:com.braze/Braze/getAllFeatureFlags/#/PointingToDeclaration/braze-android-sdk/com.braze/-braze/get-all-feature-flags.html
