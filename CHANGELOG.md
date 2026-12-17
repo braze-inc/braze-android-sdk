@@ -1,3 +1,15 @@
+## 45.1.2
+
+[Release Date](https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.1.2)
+
+##### Fixed
+- Fixed an issue introduced in 40.1.1 where a session never ended when `Braze.openSession()` was called more than once for the same Activity without a matching `Braze.closeSession()`, such as when a wrapper replays `onActivityStarted`. The open session carried over across app launches, so new sessions, session end events, and In-App Messages triggered by session start were not logged.
+- Fixed an issue where a push open that starts a session could be sent in a different request than the session start, causing both a Direct Open and an Influenced Open to be recorded for the same push.
+  - After you upgrade, you may see Influenced Open numbers for Android push drop by about 3% to 9%. Direct Opens are not affected.
+  - You don't need to change anything in your campaigns. The number of interactions from your users has not changed, only the reporting has.
+- Fixed an issue where events logged with `Braze.logEcommerceEvent()` did not trigger In-App Messages, such as those triggered by Place Order or Update Cart.
+  - `Braze.logEcommerceEvent()` now also drops events whose name is on the event blocklist, matching `Braze.logCustomEvent()`.
+
 ## 45.1.1
 
 [Release Date](https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.1.1)

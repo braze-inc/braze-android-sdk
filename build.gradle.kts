@@ -8,7 +8,7 @@ plugins {
 extra["compileSdkVersion"] = 37
 extra["minSdkVersion"] = 21
 extra["targetSdkVersion"] = 37
-extra["appVersionName"] = "45.1.1"
+extra["appVersionName"] = "45.1.2"
 
 subprojects {
     repositories {
@@ -18,5 +18,5 @@ subprojects {
     }
 
     group = "com.braze"
-    version = "45.1.1"
+    version = "45.1.2"
 }

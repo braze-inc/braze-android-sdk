@@ -77,7 +77,17 @@ repositories {
     // Note that for security reasons, this repository should
     // not be added at a higher level than this sample app's
     // gradle file.
-    maven {
-        url = uri("https://developer.huawei.com/repo/")
+    // Exclusive content: com.huawei.* resolves only from this repository, and no other
+    // repository is queried for it. Maven Central does not host Huawei artifacts, and a
+    // 429 from Maven Central stops resolution before Gradle reaches this repository.
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = uri("https://developer.huawei.com/repo/")
+            }
+        }
+        filter {
+            includeGroupByRegex("com\\.huawei\\..*")
+        }
     }
 }
